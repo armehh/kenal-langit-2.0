@@ -7,14 +7,14 @@ const ME={name:"Armin Rafiqin",role:{ms:"Pelajar Kejuruteraan Perisian (Pembangu
 
 const CREDITS=[["adsb.lol · airplanes.live · adsb.fi","https://adsb.lol"],["OpenSky Network","https://opensky-network.org"],["AviationWeather.gov (NOAA)","https://aviationweather.gov"],["adsbdb","https://www.adsbdb.com"],["AirLabs","https://airlabs.co"],["OpenStreetMap","https://www.openstreetmap.org/copyright"],["CARTO","https://carto.com/attributions"],["Leaflet","https://leafletjs.com"]];
 const H={
-ms:{about:"Tentang projek",madeBy:"Dibina oleh",guest:"Kadet",nameLbl:"Tukar nama",namePh:"Nama awak",save:"Simpan",cancel:"Batal",ghBtn:"GitHub",liBtn:"LinkedIn",star:"Beri ⭐ di GitHub",credits:"Kredit",creditsTxt:"Data penerbangan, cuaca, laluan, status dan peta datang daripada sumber awam di bawah. Video kepunyaan pemilik saluran masing-masing di YouTube. Projek pembelajaran, bukan untuk navigasi penerbangan sebenar.",logo:"Halaman utama",hi:n=>`Hai, ${n}`,welcome:"Selamat datang",sub:"Ringkasan langit Malaysia sekarang.",
+ms:{anTitle:"Analitik trafik",anTxt:"Waktu sibuk, corak mingguan dan ranking syarikat penerbangan daripada data ADS-B yang dikumpul secara berkala (projek Malaysian Airspace Analytics).",anBusy:(t,a,d)=>`Waktu paling sibuk di KUL: <b>${t}</b> (purata ${a} pesawat dalam 60 km, data ${d} hari)`,anBtn:"Buka dashboard analitik \u2192",about:"Tentang projek",madeBy:"Dibina oleh",guest:"Kadet",nameLbl:"Tukar nama",namePh:"Nama awak",save:"Simpan",cancel:"Batal",ghBtn:"GitHub",liBtn:"LinkedIn",star:"Beri ⭐ di GitHub",credits:"Kredit",creditsTxt:"Data penerbangan, cuaca, laluan, status dan peta datang daripada sumber awam di bawah. Video kepunyaan pemilik saluran masing-masing di YouTube. Projek pembelajaran, bukan untuk navigasi penerbangan sebenar.",logo:"Halaman utama",hi:n=>`Hai, ${n}`,welcome:"Selamat datang",sub:"Ringkasan langit Malaysia sekarang.",
   live:"Di langit sekarang",sample:"Data contoh",planes:"pesawat",byAir:"Mengikut syarikat",other:"Lain-lain",highest:"Paling tinggi",fastest:"Paling laju",kmh:"km/j",tap:"Ketik untuk lihat di peta.",nodata:"Tiada data penerbangan buat masa ini.",
   wx:"Cuaca KUL",load:"Memuatkan...",temp:"Suhu",wind:"Angin",vis:"Penglihatan",calm:"Tenang",vrb:"Berubah-ubah",obs:"Dilaporkan",ago:"lalu",min:"min",hr:"jam",wxNone:"Tiada laporan METAR terkini.",wxErr:"Cuaca tidak tersedia buat masa ini.",onmap:"Lihat di peta",src:"Sumber: AviationWeather.gov (NOAA)",
   VFR:"VFR · baik untuk terbang",MVFR:"MVFR · sederhana",IFR:"IFR · penglihatan rendah",LIFR:"LIFR · sangat rendah",
   prog:"Kemajuan awak",tripAp:"Lapangan terbang dijejak",tripBd:"Lencana Jejak",total:"Jumlah mata",nextR:n=>`Seterusnya: ${n}`,topR:"Pangkat tertinggi dicapai.",det:"Lihat butiran mata",tripFl:"Penerbangan dicatat",tripKm:"Jarak terbang",tripIn:"Log masuk Google untuk jejak penerbangan",syncAnon:"Kemajuan disimpan dalam awan, tetapi terikat pada pelayar ini. Sambung dengan Google untuk guna di peranti lain.",syncGoogle:e=>`Disegerakkan sebagai ${e}`,gConn:"Sambung dengan Google",gOut:"Log keluar",gOutAsk:"Log keluar dan kosongkan kemajuan di peranti ini? Kemajuan kekal selamat dalam akaun awak.",gErr:"Tidak dapat menyambung. Cuba lagi.",rank:"Pangkat",noRank:"Main kuiz untuk dapat pangkat.",apKnown:"Lapangan terbang dikenali",units:"Unit Belajar selesai",last:"Kuiz terakhir",best:"Skor terbaik",noQuiz:"Belum ada kuiz.",correct:"betul",pts:"mata",top3:"3 teratas",
   r4:"Kapten",r3:"Pegawai Pertama",r2:"Juruterbang Pelatih",r1:"Penumpang Setia",
   qa:"Tindakan pantas",cont:n=>`Sambung: Unit ${n}`,contAll:"Semak kad lapangan terbang",qz:"Mula kuiz",qzSub:"Pilih mod dan tahap",busy:"Kuiz lapangan tersibuk",busySub:(a,n)=>`${a}: ${n} pesawat berhampiran`},
-en:{about:"About this project",madeBy:"Built by",guest:"Cadet",nameLbl:"Change name",namePh:"Your name",save:"Save",cancel:"Cancel",ghBtn:"GitHub",liBtn:"LinkedIn",star:"Star it on GitHub",credits:"Credits",creditsTxt:"Flight, weather, route, status and map data come from the public sources below. Videos belong to their YouTube channel owners. A learning project, not for real flight navigation.",logo:"Home",hi:n=>`Hi, ${n}`,welcome:"Welcome",sub:"Malaysia's sky right now.",
+en:{anTitle:"Traffic analytics",anTxt:"Busy hours, weekly patterns and airline rankings from ADS-B data collected on a schedule (the Malaysian Airspace Analytics project).",anBusy:(t,a,d)=>`Busiest hour at KUL: <b>${t}</b> (avg ${a} aircraft within 60 km, ${d} days of data)`,anBtn:"Open analytics dashboard \u2192",about:"About this project",madeBy:"Built by",guest:"Cadet",nameLbl:"Change name",namePh:"Your name",save:"Save",cancel:"Cancel",ghBtn:"GitHub",liBtn:"LinkedIn",star:"Star it on GitHub",credits:"Credits",creditsTxt:"Flight, weather, route, status and map data come from the public sources below. Videos belong to their YouTube channel owners. A learning project, not for real flight navigation.",logo:"Home",hi:n=>`Hi, ${n}`,welcome:"Welcome",sub:"Malaysia's sky right now.",
   live:"In the sky now",sample:"Sample data",planes:"aircraft",byAir:"By airline",other:"Other",highest:"Highest",fastest:"Fastest",kmh:"km/h",tap:"Tap to see it on the map.",nodata:"No flight data right now.",
   wx:"KUL weather",load:"Loading...",temp:"Temperature",wind:"Wind",vis:"Visibility",calm:"Calm",vrb:"Variable",obs:"Reported",ago:"ago",min:"min",hr:"h",wxNone:"No recent METAR report.",wxErr:"Weather is unavailable right now.",onmap:"View on map",src:"Source: AviationWeather.gov (NOAA)",
   VFR:"VFR · good flying weather",MVFR:"MVFR · marginal",IFR:"IFR · low visibility",LIFR:"LIFR · very low",
@@ -98,6 +98,7 @@ const logo=$("header .logo");
 logo.setAttribute("role","button");logo.tabIndex=0;
 const label=()=>{const t=h("logo");logo.setAttribute("aria-label",t);logo.title=t};label();
 logo.onclick=()=>go("home");
+try{if(localStorage.getItem("kl-tour")=="1"&&localStorage.getItem("kl-home")!="1")logo.classList.add("pulse")}catch(e){}
 logo.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();go("home")}});
 const isOn=()=>sec.classList.contains("on");
 
@@ -239,6 +240,20 @@ const ext=(u,cls,inner)=>`<a class="${cls}" href="${esc(u)}" target="_blank" rel
 let crOpen=false,dtOpen=false;
 box.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("hm-dt"))dtOpen=e.target.open},true);
 box.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("hm-cr"))crOpen=e.target.open},true);
+let an=null,anLoading=false;
+const anFresh=()=>an&&Date.now()-an.t<(an.v==="err"?60000:600000);
+async function loadAn(){
+  if(anFresh()||anLoading)return;
+  anLoading=true;let v="err";
+  try{const r=await fetch("/api/analytics/airport/KUL");if(r.ok){const d=await r.json();v=d&&d.busiest?d:null}}catch(e){}
+  anLoading=false;an={v,t:Date.now()};
+  if(isOn())render();
+}
+function analyticsCard(){
+  const b=an&&an.v&&an.v!=="err"?an.v:null;
+  const line=b?`<p style="font-size:.9rem;margin:0 0 4px">${h("anBusy")(String(b.busiest.hour).padStart(2,"0")+":00",esc(b.busiest.avg),esc(b.days))}</p>`:"";
+  return `<div class="card hm-an"><h2 class="hm-h"><span>\u{1F4CA} ${h("anTitle")}</span></h2><p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">${h("anTxt")}</p>${line}<div class="hm-links" style="margin-top:12px">${ext("https://airspace-dashboard.onrender.com/#/airports","hm-lk pri",`<span>${h("anBtn")}</span>`)}</div></div>`;
+}
 function aboutCard(){
   const links=[ME.github&&ext(ME.github,"hm-lk",`${GH}<span>${h("ghBtn")} · ${esc(ME.githubLabel)}</span>`),
     ME.linkedin&&ext(ME.linkedin,"hm-lk",`${LI}<span>${h("liBtn")} · ${esc(ME.linkedinLabel)}</span>`),
@@ -257,7 +272,7 @@ function render(){
   if(editing)return;
   const nm=ls.get("kl-name","");
   box.innerHTML=`<div class="full hm-top">${topBlock(nm)}<p>${h("sub")}</p></div>
-  ${actCard()}${liveCard()}${wxCard()}${progCard()}${aboutCard()}`;
+  ${actCard()}${liveCard()}${wxCard()}${progCard()}${analyticsCard()}${aboutCard()}`;
 }
 
 function dropHero(){const e=document.querySelector(".hero");if(e){e.remove();try{sessionStorage.setItem("kl-hero","1")}catch(x){}}}
@@ -315,7 +330,7 @@ const _go=go;
 go=function(tab){
   _go(tab);
   logo.classList.toggle("on",tab=="home");
-  if(tab=="home"){render();loadWx();loadBoard3()}
+  if(tab=="home"){render();loadWx();loadBoard3();loadAn();logo.classList.remove("pulse");try{localStorage.setItem("kl-home","1")}catch(e){}}
 };
 const _al=applyLang;
 applyLang=function(){_al();label();if(isOn())render()};

@@ -25,3 +25,6 @@ header,main,nav,#warn{position:relative;z-index:1}
 .rank{text-align:center;font-size:1.4rem;font-weight:800;margin:6px 0 10px;color:var(--yellow)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* logo berdenyut sehingga halaman Utama dibuka sekali */
+.logo.pulse{animation:klpulse 1.8s ease-in-out infinite}
+@keyframes klpulse{0%,100%{filter:drop-shadow(0 0 0 rgba(59,232,255,0))}50%{filter:drop-shadow(0 0 9px rgba(59,232,255,.9))}}

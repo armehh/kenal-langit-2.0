@@ -12,9 +12,11 @@ const hero=document.createElement("div");hero.className="hero";
 L.DomEvent.disableClickPropagation(hero);
 function hideHero(){hero.remove();try{sessionStorage.setItem("kl-hero","1")}catch(e){}}
 function drawHero(){
-  hero.innerHTML=`<h1>${x("h1")}<span>${x("h2")}</span></h1><p>${x("sub")}</p><div class="row"><button class="cta" id="hq" style="margin:0">${x("quiz")}</button><button id="he">${x("explore")}</button></div>`;
+  let td=false;try{td=localStorage.getItem("kl-tour")=="1"}catch(e){}
+  hero.innerHTML=`<h1>${x("h1")}<span>${x("h2")}</span></h1><p>${x("sub")}</p><div class="row"><button class="cta" id="hq" style="margin:0">${x("quiz")}</button><button id="he">${x("explore")}</button>${td?`<button id="hh">${lang==="en"?"View summary":"Lihat ringkasan"}</button>`:""}</div>`;
   hero.querySelector("#hq").onclick=()=>{hideHero();go("quiz")};
   hero.querySelector("#he").onclick=hideHero;
+  const hh=hero.querySelector("#hh");if(hh)hh.onclick=()=>{hideHero();go("home")};
 }
 let seen=false;try{seen=sessionStorage.getItem("kl-hero")=="1"}catch(e){}
 if(!seen){drawHero();$("#map").appendChild(hero)}
