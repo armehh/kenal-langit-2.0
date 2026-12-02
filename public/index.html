@@ -175,7 +175,15 @@ async function loadBusy(popup,code){
   if(!el)return;
   const en=lang==="en";
   el.style.cssText="margin-top:6px;padding-top:6px;border-top:1px solid rgba(128,128,128,.35);font-size:12px";
-  const show=txt=>{el.textContent=txt;popup.update()};
+  const show=txt=>{
+    el.textContent=txt;
+    const a=document.createElement("a");
+    a.href="https://airspace-dashboard.onrender.com/#/airports";
+    a.target="_blank";a.rel="noopener";
+    a.textContent=(en?"Full analytics (Malaysian Airspace Analytics)":"Analitik penuh (Malaysian Airspace Analytics)")+" \u2192";
+    a.style.cssText="display:block;margin-top:4px;color:#7fe3ff";
+    el.appendChild(a);popup.update();
+  };
   try{
     let d=busyDone[code];
     if(!d){
