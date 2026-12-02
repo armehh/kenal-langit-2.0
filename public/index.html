@@ -168,10 +168,32 @@ const map=L.map("map").setView([4.2,109.5],6);
 const CARTO_KEY="cb1_4qmp_1_04adf6eea4fdfd20309cb292";
 L.tileLayer("https://basemaps.cartocdn.com/rastertiles/dark_nolabels/{z}/{x}/{y}{r}.png?key="+CARTO_KEY,{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',maxZoom:12}).addTo(map);
 const apLayer=L.layerGroup().addTo(map),acLayer=L.layerGroup().addTo(map);
+const busyDone={};
+async function loadBusy(popup,code){
+  const root=popup.getElement();
+  const el=root&&root.querySelector('.busy[data-code="'+code+'"]');
+  if(!el)return;
+  const en=lang==="en";
+  el.style.cssText="margin-top:6px;padding-top:6px;border-top:1px solid rgba(128,128,128,.35);font-size:12px";
+  const show=txt=>{el.textContent=txt;popup.update()};
+  try{
+    let d=busyDone[code];
+    if(!d){
+      show(en?"Loading traffic data...":"Memuatkan data trafik...");
+      const r=await fetch("/api/analytics/airport/"+code);
+      if(!r.ok)throw new Error(r.status);
+      d=await r.json();
+      if(d.busiest)busyDone[code]=d;
+    }
+    if(!d.busiest){show(en?"Not enough traffic data yet.":"Data trafik belum mencukupi.");return}
+    const h=String(d.busiest.hour).padStart(2,"0")+":00";
+    show(en?`Busiest hour: ${h} (avg ${d.busiest.avg} aircraft within 60 km, ${d.days} days of data)`:`Waktu paling sibuk: ${h} (purata ${d.busiest.avg} pesawat dalam 60 km, data ${d.days} hari)`);
+  }catch(e){show(en?"Traffic data unavailable.":"Data trafik tidak tersedia.")}
+}
 function buildMarkers(){
   apLayer.clearLayers();
   AIRPORTS.forEach((a,i)=>L.marker([a.lat,a.lng],{icon:L.divIcon({className:"",html:`<span class="ap" style="--d:${((i*0.37)%2.4).toFixed(2)}s"></span>`,iconSize:[14,14],iconAnchor:[7,7],popupAnchor:[0,-8]})})
-    .bindPopup(`<b>${a.iata} / ${a.icao}</b><br>${nameOf(a,lang)}<br><small>${a.state}</small><br>${a.fact[lang]}`).addTo(apLayer));
+    .bindPopup(`<b>${a.iata} / ${a.icao}</b><br>${nameOf(a,lang)}<br><small>${a.state}</small><br>${a.fact[lang]}<div class="busy" data-code="${a.iata}"></div>`).on("popupopen",e=>loadBusy(e.popup,a.iata)).addTo(apLayer));
 }
 const SAMPLE=[["MAS123",3.0,101.9,45],["AXM456",5.5,100.5,300],["FFM789",1.8,110.1,90],["BTK321",5.8,116.4,180],["MXD654",6.2,100.0,0]];
 const COLORS={MAS:"#e63946",AXM:"#ff2d2d",OXB:"#f4a300",FFM:"#ff7a00",MXD:"#3aa0ff"};

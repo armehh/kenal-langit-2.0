@@ -476,4 +476,6 @@ app.put('/api/progress', requireUser, async (req, res) => {
   }
 });
 
+require('./analytics')(app);
+
 app.listen(PORT, () => console.log(`KenalLangit running at http://localhost:${PORT}`));
