@@ -37,7 +37,7 @@ st.textContent=`
 .wx dd{margin:0}
 .wx details{margin-top:6px}
 .wx summary{cursor:pointer;color:var(--cyan)}
-.wx code{display:block;margin-top:4px;padding:6px;background:#091226;border-radius:6px;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.75rem;word-break:break-word}
+.wx code{display:block;margin-top:4px;padding:6px;background:var(--s0);border-radius:6px;font-family:var(--mono);font-size:.75rem;word-break:break-word}
 .wx-src{color:var(--muted);font-size:.7rem;margin-top:6px}`;
 document.head.appendChild(st);
 

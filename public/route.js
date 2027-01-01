@@ -13,12 +13,12 @@ const fresh=c=>c&&Date.now()-c.t<(c.v==="err"?30000:600000);
 
 const st=document.createElement("style");
 st.textContent=`
-.rt{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(20,38,77,.6)}
+.rt{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--s0)}
 .rt-t{font-size:.8rem;color:var(--muted);margin-bottom:6px}
 .rt-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rt-ap{display:flex;flex-direction:column;min-width:0}
 .rt-ap:last-child{text-align:right}
-.rt-ap b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:1.5rem;color:var(--cyan);letter-spacing:2px}
+.rt-ap b{font-family:var(--mono);font-size:1.5rem;color:var(--cyan);letter-spacing:2px}
 .rt-ap small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rt-mid{flex:none;color:var(--yellow);font-size:1.3rem}
 .rt p{margin:0;color:var(--muted);font-size:.85rem}`;

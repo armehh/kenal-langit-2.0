@@ -13,7 +13,7 @@ ms:{tab:"Jejak",title:"Jejak penerbangan awak",sub:"Tanda lapangan terbang yang 
   coll:"Koleksi",collAl:"Syarikat yang pernah dinaiki",collAc:"Jenis pesawat yang pernah dinaiki",none:"Belum ada.",
   note:"Data ini dilaporkan sendiri dan tidak disahkan, jadi ia tidak masuk papan markah.",
   vis:"📍 Pernah sampai",visOn:"✓ Pernah sampai",visOff:"Ketik untuk buang",km:"km",locale:"ms-MY",
-  visLock:"🔒 Pernah sampai · log masuk",gateT:"Log masuk untuk guna Jejak",gateB:"Lapangan terbang dan log penerbangan disimpan dalam akaun Google awak supaya kekal dan boleh dibuka di peranti lain.",gateGo:"Log masuk dengan Google",gateNo:"Log masuk tidak tersedia sekarang. Cuba muat semula halaman.",
+  visLock:"🔒 Pernah sampai · log masuk",gateT:"Log masuk untuk guna Jejak",gateB:"Lapangan terbang dan log penerbangan disimpan dalam akaun Google awak supaya kekal dan boleh dibuka di peranti lain.",gateGo:"Log masuk dengan Google",gateP:"Lencana yang menanti",gateNo:"Log masuk tidak tersedia sekarang. Cuba muat semula halaman.",
   eLogin:"Log masuk dengan Google dahulu.",eDup:"Penerbangan ini sudah ada dalam log.",
   rideBtn:"🎫 Pernah naik",rideLock:"🔒 Pernah naik · log masuk",rideDone:"✓ Dalam log penerbangan",rideT:"Catat penerbangan ini",rideDate:"Tarikh dicatat: hari ini. Semak syarikat, jenis pesawat dan laluan sebelum simpan.",save:"Simpan",cancel:"Batal"},
 en:{tab:"Trips",title:"Your flight tracker",sub:"Mark the airports you have been to and log the flights you have taken.",
@@ -26,7 +26,7 @@ en:{tab:"Trips",title:"Your flight tracker",sub:"Mark the airports you have been
   coll:"Collection",collAl:"Airlines flown",collAc:"Aircraft types flown",none:"None yet.",
   note:"This data is self-reported and not verified, so it stays off the leaderboard.",
   vis:"📍 Been here",visOn:"✓ Been here",visOff:"Tap to undo",km:"km",locale:"en-GB",
-  visLock:"🔒 Been here · sign in",gateT:"Sign in to use Trips",gateB:"Your visited airports and flight log are saved to your Google account, so they stay safe and open on other devices.",gateGo:"Sign in with Google",gateNo:"Sign-in is not available right now. Please reload the page.",
+  visLock:"🔒 Been here · sign in",gateT:"Sign in to use Trips",gateB:"Your visited airports and flight log are saved to your Google account, so they stay safe and open on other devices.",gateGo:"Sign in with Google",gateP:"Badges waiting for you",gateNo:"Sign-in is not available right now. Please reload the page.",
   eLogin:"Sign in with Google first.",eDup:"This flight is already in your log.",
   rideBtn:"🎫 I've flown this",rideLock:"🔒 I've flown this · sign in",rideDone:"✓ In your flight log",rideT:"Log this flight",rideDate:"Logged for today. Check the airline, aircraft type and route before saving.",save:"Save",cancel:"Cancel"}
 };
@@ -82,22 +82,22 @@ const earned=s=>BADGES.filter(b=>{const p=b[4](s);return p[0]>=p[1]});
 
 const st=document.createElement("style");
 st.textContent=`
-.tr{max-width:760px;display:grid;gap:14px}
-.tr h1{font-size:1.5rem;line-height:1.2}.tr .sub{color:var(--muted);margin-top:4px}
-.tr .card{padding:16px}
-.tr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tr{max-width:900px;display:grid;gap:14px}
+.tr .sub{color:var(--muted);margin-top:4px}
+
+.tr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:1.05rem;font-weight:700;color:var(--text)}.tr-h .ic-s{color:var(--cyan);margin-right:4px}
 .tr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
-.tr-stat{background:#0a1226;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tr-stat{background:var(--s0);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .tr-stat b{display:block;font-size:1.5rem;line-height:1.1;color:var(--cyan);font-variant-numeric:tabular-nums}.tr-stat span{font-size:.78rem;color:var(--muted)}
-.tr-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.tr-b{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0a1226;opacity:.62}
-.tr-b .ic{font-size:1.6rem;filter:grayscale(1)}.tr-b .m{min-width:0;display:flex;flex-direction:column}.tr-b b{font-size:.88rem}.tr-b small{font-size:.74rem;line-height:1.3}
-.tr-b.on{opacity:1;border-color:var(--yellow);background:#1a2140;box-shadow:0 0 14px rgba(255,201,51,.18)}.tr-b.on .ic{filter:none}
+.tr-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.tr-b{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--s0)}
+.tr-b .ic{font-size:1.6rem;filter:grayscale(1);opacity:.6}.tr-b .m{min-width:0;display:flex;flex-direction:column}.tr-b b{font-size:.88rem}.tr-b small{font-size:.74rem;line-height:1.3}
+.tr-b.on{border-color:var(--yellow);background:#2a2836}.tr-b.on .ic{filter:none;opacity:1}
 .tr-b .bar{height:4px;margin:5px 0 0}
-.tr-reg{display:flex;justify-content:space-between;margin:14px 0 8px;color:var(--yellow);font-weight:700}.tr-reg small{font-weight:400}
+.tr-reg{display:flex;justify-content:space-between;margin:14px 0 8px;font-weight:700}.tr-reg small{font-weight:400}
 .tr-aps{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
-.tr-ap{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px;border:2px solid var(--line);background:#0a1226}
-.tr-ap b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:2px;color:var(--cyan);font-size:1.1rem}
+.tr-ap{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px;border:2px solid var(--line);background:var(--s0)}
+.tr-ap b{font-family:var(--mono);letter-spacing:2px;color:var(--cyan);font-size:1.1rem}
 .tr-ap small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tr-ap i{position:absolute;right:8px;top:8px;font-style:normal;color:var(--green);opacity:0}
 .tr-ap.on{border-color:var(--green);background:#0c2a22}.tr-ap.on i{opacity:1}
@@ -110,26 +110,21 @@ st.textContent=`
 .tr-note{color:var(--muted);font-size:.78rem;margin-top:10px;line-height:1.4}
 .tr-log{list-style:none;padding:0}
 .tr-log li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tr-log li:last-child{border-bottom:0}
-.tr-log .m{flex:1;min-width:0;display:flex;flex-direction:column}.tr-log .tr-rt{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--cyan)}
-.tr-log .x{padding:6px 10px;background:none;color:var(--muted)}.tr-log .x:hover{color:#ff8a93;background:#14264d}
+.tr-log .m{flex:1;min-width:0;display:flex;flex-direction:column}.tr-log .tr-rt{font-family:var(--mono);color:var(--cyan)}
+.tr-log .x{padding:6px 10px;background:none;color:var(--muted)}.tr-log .x:hover{color:#ff8a93;background:var(--s2)}
 .tr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tr-chip{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#0a1226;font-size:.84rem}.tr-chip b{color:var(--cyan);margin-left:4px}
-.popbtn.visbtn{background:#14264d;border:1px solid var(--line)}.popbtn.visbtn.on{background:var(--green);color:#03150e;border-color:var(--green)}
-.rd{margin:10px 0}.popbtn.rd-b{margin:0;background:#14264d;border:1px solid var(--line)}.popbtn.rd-b.on{background:var(--green);color:#03150e;border-color:var(--green);cursor:default}
-.rd-form{padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(20,38,77,.6)}.rd-form .tr-h{margin:0}.rd-form .tr-msg{min-height:0}
-.ap.vis{background:var(--green);border-color:#fff;box-shadow:0 0 12px var(--green)}
+.tr-chip{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--s0);font-size:.84rem}.tr-chip b{color:var(--cyan);margin-left:4px}
+.popbtn.visbtn{color:var(--text);background:var(--s2);border:1px solid var(--line)}.popbtn.visbtn.on{background:var(--green);color:#03150e;border-color:var(--green)}
+.rd{margin:10px 0}.popbtn.rd-b{margin:0;color:var(--text);background:var(--s2);border:1px solid var(--line)}.popbtn.rd-b.on{background:var(--green);color:#03150e;border-color:var(--green);cursor:default}
+.rd-form{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--s0)}.rd-form .tr-h{margin:0}.rd-form .tr-msg{min-height:0}
+.ap.vis{background:var(--green);box-shadow:0 0 0 2px var(--green)}.ap.vis::after{border-color:var(--green)}
 @media (max-width:420px){.tr-form{grid-template-columns:minmax(0,1fr)}.tr-form .w{grid-column:auto}}
-@media (max-width:400px){nav button{padding:8px 2px}nav button b{font-size:.6rem;white-space:normal;text-align:center;line-height:1.15}}   /* six tabs: keep the bottom bar inside the screen */
-@media (max-width:340px){nav button b{font-size:.54rem}}
 `;
 document.head.appendChild(st);
 
 const sec=document.createElement("section");sec.id="trip";
 sec.innerHTML=`<div class="panel tr" id="tbox"><div id="t-top"></div><div id="t-ap"></div><div id="t-add"></div><div id="t-log"></div></div>`;
 $("main").appendChild(sec);
-const nb=document.createElement("button");nb.dataset.tab="trip";nb.innerHTML=`<span>🧳</span><b></b>`;
-$("nav").insertBefore(nb,$('nav [data-tab="video"]')||$('nav [data-tab="board"]'));
-nb.onclick=()=>go("trip");
 const isOn=()=>sec.classList.contains("on");
 const draft={al:"",ac:"",f:"",t:"",d:""};
 let msg=null;
@@ -137,15 +132,15 @@ let msg=null;
 function drawTop(){
   const s=stats(),e=earned(s);
   const tile=(v,l)=>`<div class="tr-stat"><b>${v}</b><span>${l}</span></div>`;
-  $("#t-top").innerHTML=`<div><h1>🧳 ${tr("title")}</h1><p class="sub">${tr("sub")}</p></div>
+  $("#t-top").innerHTML=`<div><h1 class="pg-h">${tr("title")}</h1><p class="sub">${tr("sub")}</p></div>
   <div class="card" style="margin-top:14px"><div class="tr-stats">${tile(s.fl,tr("sFl"))}${tile(`${s.ap}/${AIRPORTS.length}`,tr("sAp"))}${tile(Object.keys(s.al).length,tr("sAl"))}${tile(Object.keys(s.ac).length,tr("sAc"))}${tile(s.km.toLocaleString("en")+" "+tr("km"),tr("sKm"))}${tile(`${e.length}/${BADGES.length}`,tr("sBd"))}</div></div>
-  <div class="card" style="margin-top:14px"><h2 class="tr-h"><span>🏅 ${tr("badges")}</span></h2><div class="tr-badges">${BADGES.map(b=>{
+  <div class="card" style="margin-top:14px"><h2 class="tr-h"><span>${ic("medal")} ${tr("badges")}</span></h2><div class="tr-badges">${BADGES.map(b=>{
     const p=b[4](s),on=p[0]>=p[1];
     return `<div class="tr-b${on?" on":""}"><span class="ic">${b[1]}</span><span class="m"><b>${esc(L2(b[2]))}</b><small>${esc(L2(b[3]))}</small>${on?"":`<span class="bar"><i style="width:${Math.min(100,p[0]/p[1]*100)}%"></i></span>`}</span></div>`}).join("")}</div></div>`;
 }
 function drawAirports(){
   const v=visited(),s=stats();
-  let h=`<div class="card"><h2 class="tr-h"><span>📍 ${tr("apT")}</span><span>${s.ap}/${AIRPORTS.length}</span></h2><p class="tr-note" style="margin:-4px 0 0">${tr("apHint")}</p>`;
+  let h=`<div class="card"><h2 class="tr-h"><span>${ic("pin")} ${tr("apT")}</span><span>${s.ap}/${AIRPORTS.length}</span></h2><p class="tr-note" style="margin:-4px 0 0">${tr("apHint")}</p>`;
   ["Semenanjung","Sabah","Sarawak"].forEach(r=>{
     h+=`<div class="tr-reg"><span>${t(r)}</span><small>${s.reg[r].n}/${s.reg[r].t}</small></div><div class="tr-aps">`;
     AIRPORTS.filter(a=>REG(a)==r).forEach(a=>{
@@ -162,7 +157,7 @@ const alList=id=>`<datalist id="${id}">${AIRLINES.map(a=>`<option value="${esc(a
 const acList=id=>`<datalist id="${id}">${Object.entries(TYPES).map(([k,n])=>`<option value="${k}" label="${esc(n)}">`).join("")}</datalist>`;
 function drawForm(){
   if(!gOK()){$("#t-add").innerHTML="";return}
-  $("#t-add").innerHTML=`<div class="card"><h2 class="tr-h"><span>🛫 ${tr("addT")}</span></h2>
+  $("#t-add").innerHTML=`<div class="card"><h2 class="tr-h"><span>${ic("takeoff")} ${tr("addT")}</span></h2>
   <form class="tr-form" id="t-form" novalidate>
     <label>${tr("al")}<input name="al" list="t-al-l" maxlength="30" autocomplete="off" placeholder="${esc(tr("alPh"))}" value="${esc(draft.al)}"></label>
     <label>${tr("ac")}<input name="ac" list="t-ac-l" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="${esc(tr("acPh"))}" value="${esc(draft.ac)}"></label>
@@ -179,17 +174,18 @@ function drawLog(){
   const rows=fl.map((x,i)=>[x,i]).sort((a,b)=>(b[0].d||"").localeCompare(a[0].d||"")||b[1]-a[1]);
   const info=x=>[x.d&&fmtDate(x.d),Math.round(dist(x))&&`${Math.round(dist(x)).toLocaleString("en")} ${tr("km")}`].filter(Boolean).join(" · ");
   const chips=(o,fmt)=>Object.keys(o).length?`<div class="tr-chips">${Object.values(o).map(fmt).join("")}</div>`:`<p class="tr-note" style="margin:0 0 12px">${tr("none")}</p>`;
-  $("#t-log").innerHTML=`<div class="card"><h2 class="tr-h"><span>📒 ${tr("logT")}</span><span>${fl.length}</span></h2>
+  $("#t-log").innerHTML=`<div class="card"><h2 class="tr-h"><span>${ic("log")} ${tr("logT")}</span><span>${fl.length}</span></h2>
   ${rows.length?`<ul class="tr-log">${rows.map(([x])=>`<li><span class="m"><b>${esc(x.al)}${x.ac?" · "+esc(TYPES[x.ac]||x.ac):""}</b><span class="tr-rt">${esc(place(x.f))} → ${esc(place(x.t))}</span><small>${esc(info(x))}</small></span><button type="button" class="x" data-del="${esc(x.id)}" aria-label="${esc(tr("del"))}" title="${esc(tr("del"))}">✕</button></li>`).join("")}</ul>`:`<p class="hm-m" style="color:var(--muted)">${tr("logEmpty")}</p>`}</div>
-  <div class="card" style="margin-top:14px"><h2 class="tr-h"><span>🧩 ${tr("coll")}</span></h2>
+  <div class="card" style="margin-top:14px"><h2 class="tr-h"><span>${ic("grid")} ${tr("coll")}</span></h2>
   <div class="lbl" style="margin-top:0">${tr("collAl")}</div>${chips(s.al,a=>`<span class="tr-chip">${esc(a.name)}<b>${a.n}</b></span>`)}
   <div class="lbl" style="margin-top:0">${tr("collAc")}</div>${chips(Object.fromEntries(Object.entries(s.ac).map(([k,n])=>[k,{k,n}])),a=>`<span class="tr-chip" title="${esc(TYPES[a.k]||"")}">${esc(a.k)}<b>${a.n}</b></span>`)}
   <p class="tr-note">${tr("note")}</p></div>`;
 }
 function drawGate(){
-  $("#t-top").innerHTML=`<div><h1>🧳 ${tr("title")}</h1><p class="sub">${tr("sub")}</p></div>`;
-  $("#t-ap").innerHTML=`<div class="card"><h2 class="tr-h"><span>🔒 ${tr("gateT")}</span></h2><p class="tr-note" style="margin:0 0 12px">${tr("gateB")}</p><button class="cta" type="button" id="t-login" style="margin:0">${tr("gateGo")}</button><p class="tr-msg" id="t-gmsg" role="status"></p></div>`;
-  $("#t-add").innerHTML="";$("#t-log").innerHTML="";
+  $("#t-top").innerHTML=`<div><h1 class="pg-h">${tr("title")}</h1><p class="sub">${tr("sub")}</p></div>`;
+  $("#t-ap").innerHTML=`<div class="card"><h2 class="tr-h"><span>${ic("lock")} ${tr("gateT")}</span></h2><p class="tr-note" style="margin:0 0 12px">${tr("gateB")}</p><button class="cta" type="button" id="t-login" style="margin:0">${tr("gateGo")}</button><p class="tr-msg" id="t-gmsg" role="status"></p></div>`;
+  $("#t-add").innerHTML="";
+  $("#t-log").innerHTML=`<div class="card"><h2 class="tr-h"><span>${ic("medal")} ${tr("gateP")}</span><span>${BADGES.length}</span></h2><div class="tr-badges">${BADGES.map(b=>`<div class="tr-b"><span class="ic">${b[1]}</span><span class="m"><b>${esc(L2(b[2]))}</b><small>${esc(L2(b[3]))}</small></span></div>`).join("")}</div></div>`;
 }
 const draw=()=>{if(!gOK())return drawGate();drawTop();drawAirports();drawLog()};
 
@@ -341,9 +337,8 @@ if(KPB){
 
 const _go=go;
 go=function(tab){_go(tab);if(tab=="trip"){drawForm();draw()}};
-const label=()=>{nb.querySelector("b").textContent=tr("tab")};
 const _al=applyLang;
-applyLang=function(){_al();label();if(isOn()){drawForm();draw()}};
+applyLang=function(){_al();if(isOn()){drawForm();draw()}};
 window.KLTrip={summary:()=>{if(!gOK())return null;const s=stats();return {ap:s.ap,total:AIRPORTS.length,fl:s.fl,km:s.km,bd:earned(s).length,bdTotal:BADGES.length}}};
-label();buildMarkers();
+buildMarkers();
 })();

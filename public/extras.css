@@ -2,27 +2,27 @@
 main>section.on{animation:klfade .25s ease}
 @keyframes klfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-size:200px 120px;
-  background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff6,transparent),radial-gradient(1px 1px at 160px 20px,#fff7,transparent)}
 header,main,nav,#warn{position:relative;z-index:1}
 
-.hero{position:absolute;z-index:1100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,90%);padding:24px;border-radius:20px;
-  background:rgba(13,23,48,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);
-  box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;animation:klfade .5s ease}
+.hero{position:absolute;z-index:1100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,90%);padding:26px;border-radius:24px;
+  background:rgba(16,27,54,.96);border:1px solid var(--line);
+  box-shadow:var(--shadow);text-align:center;animation:klfade .5s ease}
 .hero h1{font-size:1.7rem;line-height:1.2;margin-bottom:8px}
-.hero h1 span{color:var(--cyan);text-shadow:0 0 16px rgba(59,232,255,.5)}
+.hero h1 span{color:var(--cyan)}
 .hero p{color:var(--muted);margin-bottom:16px}
-.hero .row{display:flex;gap:8px}.hero .row button{flex:1}
+.hero .row{display:flex;flex-wrap:wrap;gap:8px}.hero .row button{flex:1 1 130px}
 
-.aplabel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--cyan);
-  font:700 11px ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:1px;text-shadow:0 0 4px #000,0 0 8px #000}
+.aplabel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--text);
+  font:700 12px var(--mono);text-shadow:0 0 3px var(--navy),0 0 3px var(--navy),0 0 6px var(--navy)}
 .aplabel:before{display:none!important}
-.popbtn{margin-top:8px;width:100%;padding:8px;background:linear-gradient(90deg,#0a8fb0,#2457d6);font-weight:700}
+.lowz .aplabel.dom{display:none}
+.popbtn{margin-top:8px;width:100%;padding:8px;background:var(--pri);color:var(--ink);font-weight:700}
+.popbtn:hover{background:#86e6f7}
 
 .opts .ok{animation:klpop .3s}.opts .no{animation:klshake .35s}
 @keyframes klpop{50%{transform:scale(1.03)}}
 @keyframes klshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.rank{text-align:center;font-size:1.4rem;font-weight:800;margin:6px 0 10px;color:var(--yellow)}
+.rank{text-align:center;font-size:1.3rem;font-weight:800;margin:6px 0 10px;color:var(--yellow)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 /* logo berdenyut sehingga halaman Utama dibuka sekali */

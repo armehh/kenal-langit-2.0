@@ -12,10 +12,10 @@ const S=[
 ["m","map",".kp-body","Kad butiran menunjukkan ketinggian, laju dan lapangan terbang terdekat.","The detail card shows altitude, speed and the nearest airport.",5],
 ["m","map",".kp-body","Kad itu juga menunjukkan laluan penerbangan (asal dan destinasi) serta status: tepat masa atau lewat, bila datanya ada.","The card also shows the route (origin and destination) and the flight status, on time or delayed, when the data is available.",0],
 ["m","map",".kp-tabs","Tab Lapangan Terbang menyenaraikan semua lapangan terbang. Ketik untuk melihatnya di peta.","The Airports tab lists every airport. Tap one to see it on the map.",6],
-["w","map",".ap","Titik merah berdenyut ialah lapangan terbang. Kodnya tertera di sebelah.","Pulsing red dots are airports. Their code is shown beside them.",7],
+["w","map",".ap","Titik kuning berdenyut ialah lapangan terbang. Kodnya tertera di sebelah.","Pulsing yellow dots are airports. Their code is shown beside them.",7],
 ["w","map","","Ketik penanda untuk lihat nama, fakta dan cuaca semasa (METAR), kemudian tekan Uji saya.","Click a marker for its name, a fact and the current weather (METAR), then press Test me.",8],
-["m","home",".logo","Ketik logo KenalLangit di penjuru atas untuk buka halaman Utama, ringkasan langit dan kemajuan awak.","Tap the KenalLangit logo at the top to open Home: a summary of the sky and your progress.",0],
-["m","home",".hm-act","Tindakan pantas: sambung belajar, mula kuiz, atau kuiz lapangan terbang yang paling sibuk sekarang.","Quick actions: continue learning, start a quiz, or quiz the airport that is busiest right now.",0],
+["m","home",".logo","Tab Utama (atau logo di atas) membuka ringkasan langit dan kemajuan awak.","The Home tab (or the logo at the top) opens a summary of the sky and your progress.",0],
+["m","home",".hm-act","Tindakan pantas: cabaran harian, sambung belajar, mula kuiz, atau kuiz lapangan terbang yang paling sibuk sekarang.","Quick actions: daily challenge, continue learning, start a quiz, or quiz the airport that is busiest right now.",0],
 ["m","home",".hm-live","Jumlah pesawat di langit, pecahan ikut syarikat, serta pesawat paling tinggi dan paling laju. Ketik satu untuk lihat di peta.","Aircraft in the sky, a breakdown by airline, plus the highest and fastest plane. Tap one to see it on the map.",0],
 ["m","home",".hm-wxc","Cuaca terkini di KUL (METAR): suhu, angin, penglihatan dan sama ada baik untuk terbang.","Current weather at KUL (METAR): temperature, wind, visibility and whether it is good flying weather.",0],
 ["m","home",".hm-pg","Kemajuan awak: pangkat, lapangan terbang yang dikenali, unit Belajar yang selesai, skor kuiz dan 3 teratas papan markah.","Your progress: rank, airports known, Learn units completed, quiz scores and the leaderboard top 3.",0],
@@ -38,7 +38,7 @@ const u=k=>U[lang][k];
 
 const st=document.createElement("style");
 st.textContent=`
-.kg{position:fixed;z-index:2000;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;max-width:min(460px,calc(100vw - 24px))}
+.kg{position:fixed;z-index:2000;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;max-width:min(460px,calc(100vw - 24px))}
 .kg[hidden],.kg-help[hidden]{display:none}
 .kg-bubble{position:relative;min-width:0;background:var(--navy2);border:1px solid var(--cyan);border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .kg-bubble::after{content:"";position:absolute;right:-7px;bottom:30px;width:12px;height:12px;background:var(--navy2);border-right:1px solid var(--cyan);border-top:1px solid var(--cyan);transform:rotate(45deg)}
@@ -51,15 +51,14 @@ st.textContent=`
 .kg-pic{flex:none;width:130px;height:150px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .kg-pic img{max-width:100%;max-height:100%;object-fit:contain}
 .kg-pic .em{font-size:84px;line-height:1}
-.kg-help{position:fixed;z-index:2000;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border-radius:50%;background:var(--cyan);color:#04101f;font-weight:800;font-size:1.2rem;box-shadow:0 0 0 4px rgba(59,232,255,.25)}
-.kg-help:hover{background:#7df0ff}
+.hdr-r .kg-help{width:40px;height:40px;min-height:0;padding:0;font-size:1.05rem;font-weight:800}
 .kg-hl{outline:2px solid var(--cyan);outline-offset:-2px;box-shadow:0 0 0 5px rgba(59,232,255,.25)}
 @media (max-width:700px){.kg-pic{width:96px;height:112px}.kg-pic .em{font-size:60px}}`;
 document.head.appendChild(st);
 
 const box=document.createElement("div");box.className="kg";box.hidden=true;box.setAttribute("role","dialog");box.setAttribute("aria-label","Guide");
 const help=document.createElement("button");help.className="kg-help";help.type="button";help.textContent="?";help.hidden=true;
-document.body.append(box,help);
+document.body.append(box);$("#hdrR").prepend(help);
 let i=0,hl=null;
 
 function mark(sel){
