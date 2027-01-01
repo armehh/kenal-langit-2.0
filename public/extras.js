@@ -28,7 +28,7 @@ buildMarkers=function(){
   _bm();
   apLayer.getLayers().forEach((m,i)=>{
     const a=AIRPORTS[i];
-    m.bindTooltip(a.iata,{permanent:true,direction:"right",offset:[8,0],className:"aplabel"});
+    m.bindTooltip(a.iata,{permanent:true,direction:"right",offset:[8,0],className:"aplabel"+(a.intl?"":" dom")});
     m.setPopupContent(m.getPopup().getContent()+`<br><button class="popbtn" data-q="${a.iata}">${x("test")}</button>`);
   });
 };
@@ -56,8 +56,8 @@ finish=function(){
   _fin();
   const n=Q.list.length,ok=n-Q.missed.length,p=ok/n,k=p>=.9?4:p>=.7?3:p>=.4?2:1;
   const r=x("r"+k);
-  $("#qbox h2").insertAdjacentHTML("afterend",`<div class="rank">${["","🧳","🎓","👨‍✈️","🏅"][k]} ${r}</div>`);
-  const sb=document.createElement("button");sb.className="cta";sb.style.background="#14264d";sb.textContent=x("share");
+  $("#qbox h2").insertAdjacentHTML("afterend",`<div class="rank">${ic("medal")} ${r}</div>`);
+  const sb=document.createElement("button");sb.className="cta sec";sb.textContent=x("share");
   sb.onclick=async()=>{
     const text=x("msg")(r,ok,n);
     try{

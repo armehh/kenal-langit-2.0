@@ -25,10 +25,10 @@ const coach=(who,pose,html)=>`<div class="coach">${img(pose,"rabbit",who)}<div c
 
 const st=document.createElement("style");
 st.textContent=`
-.rabbit{height:110px;width:auto;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.rabbit{height:96px;width:auto;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 .coach{display:flex;align-items:flex-end;gap:12px;margin-top:14px;animation:klfade .35s ease}
-.bubble{position:relative;flex:1;background:#14264d;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.9rem;line-height:1.4}
-.bubble::before{content:"";position:absolute;left:-7px;bottom:18px;width:12px;height:12px;background:#14264d;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bubble{position:relative;flex:1;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:.95rem;line-height:1.4}
+.bubble::before{content:"";position:absolute;left:-7px;bottom:18px;width:12px;height:12px;background:var(--s2);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
 .bubble b{color:var(--yellow)}
 .mascot-hero{display:block;height:130px;width:auto;margin:-84px auto 4px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
 `;
@@ -43,7 +43,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
 
 function paint(){
   if(!Q){
-    if($("#go")&&!$("#qbox .coach"))$("#qbox h2").insertAdjacentHTML("afterend",coach("pramugara","lambai",c("setup")));
+    if($("#go")&&!$("#qbox .coach"))$("#qbox .qsu-p").insertAdjacentHTML("afterend",coach("pramugara","lambai",c("setup")));
     return;
   }
   if(Q.finished){

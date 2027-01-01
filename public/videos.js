@@ -46,47 +46,42 @@
   const ytUrl=id=>`https://www.youtube.com/watch?v=${id}`;
   const inCat=()=>LIST.filter(v=>filter=="all"||v.c==filter);
 
-  let sec,navBtn,box,filter="all",cur=null;
+  let sec,box,filter="all",cur=null;
 
   const st=document.createElement("style");
   st.textContent=`
-  .panel.vd{max-width:900px}
+  .panel.vd{max-width:1080px}
   .vd h2{margin:0 0 6px}
-  .vd .sub{color:var(--muted);line-height:1.45;margin-bottom:6px}
-  .vd .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-  .vd .chips button{padding:6px 12px;border-radius:999px;font-size:.85rem}
-  .vd .chips button.on{background:var(--cyan);color:#04101f;font-weight:700}
+  .vd-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.vd-top>div:first-child{flex:1 1 55%}.vd-top .coach{flex:1 1 40%;margin:0}@media (max-width:760px){.vd-top .coach{display:none}}
+  .vd .sub{color:var(--muted);line-height:1.45;margin-top:6px;max-width:60ch}
+  .vd .chips{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+  .vd .chips button{padding:8px 15px;border-radius:999px;font-size:.9rem;font-weight:600}
+  .vd .chips button.on{background:var(--cyan);color:var(--ink);font-weight:700}
   .vd-grid{display:grid;gap:12px;grid-template-columns:1fr}
-  @media (min-width:700px){.vd-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:620px){.vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1040px){.vd-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
   .vd-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--navy2);overflow:hidden}
-  .vd-play{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;padding:0;border-radius:0;background:none}
+  .vd-play{display:flex;flex-direction:column;gap:6px;flex:1;width:100%;text-align:left;padding:0;border-radius:0;background:none}
   .vd-play:hover{background:rgba(36,87,214,.12)}
-  .vd-th{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#12275a,#0a8fb0)}
+  .vd-th{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(160deg,#1a3a72,#16294f)}
   .vd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .vd-th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(6,11,24,.75);border:2px solid var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.1rem;padding-left:3px}
-  .vd-t{padding:2px 12px 0;font-weight:700;line-height:1.35;font-size:.95rem}
-  .vd-by{padding:0 12px;color:var(--muted);font-size:.8rem}
-  .vd-yt{margin:8px 12px 12px;align-self:flex-start;color:var(--cyan);font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .vd-t{padding:6px 14px 0;font-weight:700;line-height:1.35;font-size:.95rem}
+  .vd-by{padding:0 14px;color:var(--muted);font-size:.8rem}
+  .vd-yt{margin:10px 14px 14px;align-self:flex-start;color:var(--cyan);font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
   .vd-yt:hover{background:var(--line)}
   .vd-frame{position:relative;aspect-ratio:16/9;margin:10px 0;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
   .vd-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .vd-now{font-size:1.1rem;font-weight:700;line-height:1.35;margin:4px 0}
   .vd-note{color:var(--muted);font-size:.85rem;margin:6px 0 2px}
   .vd-ctl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.vd-ctl button,.vd-ctl a{flex:1;min-width:110px;text-align:center;padding:10px 8px;margin:0;text-decoration:none;border-radius:10px;font-weight:700}
-  .vd-ctl a.cta{flex:2;color:var(--text)}
+  .vd-ctl a.cta{flex:2}
   .vd-credit{color:var(--muted);font-size:.75rem;margin-top:16px;line-height:1.4}
-  .vd-empty{color:var(--muted);text-align:center;padding:26px 8px}
-  nav button{min-width:0}nav button b{white-space:nowrap}
-  @media (max-width:420px){nav button b{font-size:.7rem}}`;
+  .vd-empty{color:var(--muted);text-align:center;padding:26px 8px}`;
   document.head.appendChild(st);
 
   sec=document.createElement("section");sec.id="video";
-  sec.innerHTML=`<div class="panel vd"><div class="card" id="vdbox"></div></div>`;
+  sec.innerHTML=`<div class="panel vd"><div id="vdbox"></div></div>`;
   $("main").appendChild(sec);box=$("#vdbox");
-  navBtn=document.createElement("button");navBtn.dataset.tab="video";navBtn.innerHTML=`<span>▶️</span><b></b>`;
-  $("nav").insertBefore(navBtn,$('nav [data-tab="board"]'));
-  navBtn.onclick=()=>go("video");
-  const label=()=>{navBtn.querySelector("b").textContent=x("tab")};label();
 
   const host=()=>`<div class="coach"><img class="rabbit" src="${BASE}pramugari-lambai.webp" alt="" width="63" height="110" decoding="async"><div class="bubble">${x("hi")}</div></div>`;
   function card(v){
@@ -102,7 +97,7 @@
   function drawList(){
     cur=null;
     const l=inCat();
-    box.innerHTML=`<h2>${x("title")}</h2><p class="sub">${x("sub")}</p>${host()}
+    box.innerHTML=`<div class="vd-top"><div><h1 class="pg-h">${x("title")}</h1><p class="sub">${x("sub")}</p></div>${host()}</div>
     <div class="chips" role="group">${CATS.map(c=>`<button type="button" data-c="${c}"${c==filter?' class="on"':""}>${x(c)}</button>`).join("")}</div>
     ${l.length?`<div class="vd-grid">${l.map(card).join("")}</div>`:`<p class="vd-empty">${x("empty")}</p>`}
     <p class="vd-credit">${x("credit")}</p>`;
@@ -143,7 +138,7 @@
   };
   const _al=applyLang;
   applyLang=function(){
-    _al();label();
+    _al();
     if(!sec.classList.contains("on")&&!box.innerHTML)return;
     if(cur===null)drawList();
     else{const b=$("#vdback");if(b)b.textContent=x("back");drawInfo()}

@@ -20,19 +20,19 @@ const hm=t=>t?String(t).slice(11,16):"--:--";
 
 const st=document.createElement("style");
 st.textContent=`
-.fst{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(20,38,77,.6)}
+.fst{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--s0)}
 .fst-t{font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .fst-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .chip2{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
-.b-info{background:#14264d;color:var(--text)}
+.b-info{background:var(--s2);color:var(--text)}
 .b-ok{background:rgba(34,197,139,.18);color:var(--green)}
 .b-mid{background:rgba(255,201,51,.18);color:var(--yellow)}
 .b-bad{background:rgba(255,71,87,.18);color:var(--red)}
 .fst-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.9rem}
 .fst-row small{color:var(--muted);margin-left:4px}
 .fst-row s{color:var(--muted);margin-right:4px}
-.fst-bar{height:6px;background:#14264d;border-radius:4px;overflow:hidden;margin:8px 0 4px}
-.fst-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+.fst-bar{height:6px;background:var(--s2);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.fst-bar i{display:block;height:100%;background:var(--cyan)}
 .fst-src{color:var(--muted);font-size:.75rem;margin-top:6px}
 .fst p{margin:0;color:var(--muted);font-size:.85rem}`;
 document.head.appendChild(st);

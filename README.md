@@ -21,6 +21,7 @@ KenalLangit is a Malaysia-focused flight tracker and aviation learning app. It c
 
 - **Flight panel:** search, filter and sort live aircraft, with a detail card for each flight.
 - **Route and status:** origin and destination for a flight, plus delay and status when an AirLabs key is configured.
+- **Daily challenge:** ten mixed questions, the same set for everyone each day (Malaysian time), with a day streak. Stored in `kl-daily` on this device only.
 - **Seven quiz modes** (up from two), including IATA → ICAO, state, fact → airport, and aviation knowledge.
 - **Learn path:** six short aviation units with check questions, alongside the airport flashcards.
 - **Characters and guided tour:** Arnab the rabbit and two cabin crew guide the quiz, and a 15-step tour walks new users through the app.
@@ -36,6 +37,7 @@ KenalLangit is a Malaysia-focused flight tracker and aviation learning app. It c
   - *Flights:* search by callsign, airline, country or ICAO24 address, filter by airline (Malaysia Airlines, AirAsia, Firefly, Batik Air, other), and sort by callsign, altitude or speed.
   - *Airports:* search by code, city, name or state, and jump to any airport on the map.
   - Layer toggles to show or hide aircraft and airports.
+- **Map focus:** jump to all of Malaysia, the Peninsula or Borneo. Labels for domestic airports appear as you zoom in.
 - **Flight detail card:** airline, country of registration, ICAO24, altitude (m and ft), speed (km/h and knots), heading, climb or descent rate, position and nearest airport.
 - **Route:** origin and destination of the selected flight, looked up by callsign.
 - **Flight status:** departure and arrival times (scheduled, estimated, actual), terminal and gate, delay badge, and a progress bar with ETA. Needs an AirLabs key (optional).
@@ -56,7 +58,7 @@ KenalLangit is a Malaysia-focused flight tracker and aviation learning app. It c
 
 ### Learn
 - **Path:** six units, each with three lesson points and three check questions (pass with 2 of 3). Topics: airport codes, the phonetic alphabet, airlines, how planes fly, parts and controls, and runways and ATC.
-- **Cards:** airport flashcards grouped by Peninsular Malaysia, Sabah and Sarawak, with a cultural fact on the back. Mark cards as known or review again.
+- **Cards:** airport flashcards grouped by Peninsular Malaysia, Sabah and Sarawak, with a cultural fact on the back. Mark cards as known or review again, and filter by known or not yet known.
 - Progress is saved in your browser.
 
 ### Trips (Jejak)
@@ -72,7 +74,9 @@ KenalLangit is a Malaysia-focused flight tracker and aviation learning app. It c
 
 ### Everything else
 - **Guided tour:** 15 steps with the cabin crew and Arnab, shown on first visit. Press **?** to replay it.
-- **Leaderboard:** submit your score and see the top 10.
+- **Leaderboard:** submit your score and see the top 10, with a podium for the top three.
+- **Navigation:** a side rail on desktop and a bottom bar on phones. Each tab has its own link (for example `#quiz`), so the back button and refresh keep your place.
+- **Keyboard:** press 1 to 4 to answer quiz questions.
 - **Bilingual:** Bahasa Malaysia and English, switchable at any time.
 - **Responsive "Radar Malam" theme:** dark map, pulsing airport markers, a hero card on first load, and a Jalur Gemilang-inspired header stripe. Respects `prefers-reduced-motion`.
 
@@ -96,6 +100,9 @@ KenalLangit is a Malaysia-focused flight tracker and aviation learning app. It c
 kenal-langit-2.0/
 ├── public/
 │   ├── index.html          # Core app: airports data, map, quiz, flashcards, leaderboard
+│   ├── app.css             # Design tokens (colours, fonts), layout and base components
+│   ├── icons.js            # SVG icons (Lucide, ISC licence)
+│   ├── fonts/              # Figtree and B612 Mono, self-hosted (OFL)
 │   ├── aviation.js         # Six Learn units (lessons and check questions)
 │   ├── kuiz.js             # Seven quiz modes and the Learn path / cards
 │   ├── extras.js           # Hero card, airport labels, "Test me", rank and share
